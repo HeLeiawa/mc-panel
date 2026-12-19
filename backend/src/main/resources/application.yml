@@ -1,0 +1,47 @@
+server:
+  port: 9090
+  tomcat:
+    max-swallow-size: -1
+
+spring:
+  application:
+    name: mc-panel
+  servlet:
+    multipart:
+      max-file-size: 512MB
+      max-request-size: 600MB
+  datasource:
+    url: jdbc:h2:file:./data/mcpanel;MODE=MySQL;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: false
+
+mcpanel:
+  # 以下默认值仅用于本机开发体验，生产部署请务必通过环境变量覆盖（见 README「安全配置」）
+  jwt:
+    secret: "${MC_PANEL_JWT_SECRET:mc-panel-dev-secret-change-me-please-0123456789}"
+    expire-hours: 168
+  crypto:
+    key: "${MC_PANEL_CRYPTO_KEY:mc-panel-aes-key-32bytes-0000000000}"
+  admin:
+    username: "${MC_PANEL_ADMIN_USER:admin}"
+    password: "${MC_PANEL_ADMIN_PASS:admin123}"
+    # 设为 true 时，每次启动都会把管理员密码强制改回上面的 password（忘记密码时用，用完记得关掉）
+    reset: "${MC_PANEL_ADMIN_RESET:false}"
+  minlight:
+    # 第三方社区（minlight.top）社区接口密钥，未配置时模组库/插件库功能不可用
+    api-key: "${MC_PANEL_MINLIGHT_KEY:}"
+
+logging:
+  level:
+    org.apache.sshd: warn

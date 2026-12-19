@@ -1,0 +1,24 @@
+# 后端构建产物
+backend/target/
+backend/data/
+
+# 前端依赖与产物
+frontend/node_modules/
+frontend/dist/
+frontend/vite.config.js
+frontend/vite.config.d.ts
+frontend/*.tsbuildinfo
+
+# 本地工作区 / 会话数据（含真实服务器信息，绝不能提交）
+.workbuddy/
+
+# 部署构建产物
+deploy/*.jar
+deploy/dist/
+*.zip
+
+# 日志与临时文件
+*.log
+*.tmp
+.env
+.env.*
